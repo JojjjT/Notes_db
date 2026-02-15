@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>quarto-inputb14a1ee3fb5bbfd4 – **Bases de Datos 2026-I** _Universidad Externado de Colombia_</title>
+<title>12&nbsp; RELACIONES EXTERNAS – **Bases de Datos 2026-I** _Universidad Externado de Colombia_</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -70,11 +70,14 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -83,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03_model.html">🗄️ Database design</a></li><li class="breadcrumb-item"><a href="./0312.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">0312.html</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03_model.html">🗄️ Database design</a></li><li class="breadcrumb-item"><a href="./0312.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">RELACIONES EXTERNAS</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -186,7 +189,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./0312.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">0312.html</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">RELACIONES EXTERNAS</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -220,42 +223,38 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03_model.html">🗄️ Database design</a></li><li class="breadcrumb-item"><a href="./0312.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">0312.html</span></a></li></ol></nav></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03_model.html">🗄️ Database design</a></li><li class="breadcrumb-item"><a href="./0312.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">RELACIONES EXTERNAS</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">RELACIONES EXTERNAS</span></h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<pre class="mermaid"><code>erDiagram
-    %% ============================================
-    %% COMPONENTS VISUALIZED:
-    %% 1. Superclass/Subclass: PERSONA → VOLUNTARIO (ISA)
-    %% 2. Keys: PK (Primary Key), FK (Foreign Key), UK (Unique Key) marked on attributes
-    %% 3. Strong entities: All entities have PK → strong (no weak entities)
-    %% 4. Data types: shown as attribute types (varchar, date, integer, decimal, enum, boolean, text)
-    %% 5. Hawk's foot (crow's foot) notation: used for all relationships (||--o{ = one-to-many; |o--|| = one-to-zero-or-one)
-    %% 6. Cardinalities: explicitly labeled on relationships (e.g., "1:N", "1:0..1")
-    %% 7. Restrictions: CHECK constraints shown as attribute comments (e.g., "CHECK &gt;=0")
-    %% 8. Categories: represented by record types (external institutions, agreements, referrals, volunteers)
-    %% 9. Inheritance &amp; key partitions: ISA relationship (Overlapping)
-    %% 10. Schema type: Relational schema (implied, with explicit note in legend)
-    %% ============================================
+    
+  
+    
+  </div>
+  
 
-    %% Legend Entity (visual summary of components)
-    LEGEND {
-        string pk_indicator       "PK = Primary Key"
-        string fk_indicator       "FK = Foreign Key"
-        string uk_indicator       "UK = Unique Key"
-        string hawk_foot_one_many "||--o{ = One-to-Many (1:N)"
-        string hawk_foot_one_zero_one "|o--|| = One-to-Zero-or-One (1:0..1)"
-        string isa_label          "ISA (Overlapping) = Superclass-Subclass"
-        string strong_entity      "All entities have PK → Strong"
-        string data_type_ex       "Data types: varchar, date, integer, decimal, enum, boolean, text"
-        string check_ex           "CHECK constraints in comments"
-        string schema_type        "Relational Schema"
-    }
 
+</header>
+
+
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">erDiagram
+  
     %% Referenced entities (not fully defined, but referenced)
     LOCALIDAD {
         varchar codigo_localidad PK
@@ -387,7 +386,13 @@ ul.task-list li input[type="checkbox"] {
     PERSONAL ||--o{ ACTIVIDAD_VOLUNTARIO : "supervisa (1:N)"
     
     %% Additional relationships (commented as per original text)
-    %% Connects to: Beneficiario , Personal , Servicio , Localidad</code></pre>
+    %% Connects to: Beneficiario , Personal , Servicio , Localidad
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
 <p><strong>RELACIONES EXTERNAS</strong></p>
 <p><strong>Connects to</strong>: Beneficiario , Personal , Servicio , Localidad</p>
 

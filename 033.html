@@ -70,9 +70,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -189,7 +186,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./0312.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">0312.html</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">RELACIONES EXTERNAS</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -248,159 +245,150 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">    PERSONA {
-        varchar numero_identificacion PK
-        enum tipo_identificacion
-        varchar primer_nombre
-        varchar segundo_nombre
-        varchar primer_apellido
-        varchar segundo_apellido
-        date fecha_nacimiento
-        enum genero
-        varchar direccion_residencia
-        varchar codigo_localidad FK
-        varchar telefono_contacto
-        varchar celular
-        varchar correo_electronico
-        enum estado_civil
-        varchar ocupacion
-    }
-    
-    BENEFICIARIO {
-        varchar id_beneficiario PK
-        varchar numero_identificacion FK
-        date fecha_ingreso
-        enum estado_beneficiario
-        varchar categoria_poblacional
-        enum nivel_vulnerabilidad
-        decimal sisben_puntaje   "CHECK &gt;=0"
-        varchar sisben_categoria
-        boolean tiene_discapacidad
-        varchar tipo_discapacidad
-        varchar certificado_discapacidad
-        boolean requiere_atencion_especial
-        text observaciones_especiales
-    }
-    
-    NINO {
-        varchar id_nino PK
-        varchar id_beneficiario FK
-        enum etapa
-        decimal peso_kg   "CHECK &gt;0"
-        decimal talla_cm   "CHECK &gt;0"
-        enum esquema_vacunacion
-        varchar carnet_vacunacion
-        varchar EPS
-        varchar grupo_sanguineo
-        enum factor_rh
-        text alergias
-        text condiciones_medicas
-        text medicamentos_regulares
-        enum lateralidad
-    }
-    
-    ADOLESCENTE {
-        varchar id_adolescente PK
-        varchar id_beneficiario FK
-        varchar nivel_escolaridad
-        varchar grado_actual
-        varchar institucion_educativa
-        enum jornada_estudio
-        boolean trabaja
-        varchar tipo_trabajo
-        integer horas_trabajo_semana   "CHECK &gt;=0"
-        boolean tiene_hijos
-        integer num_hijos   "CHECK &gt;=0"
-        text proyecto_vida
-    }
-    
-    PERSONAL {
-        varchar id_empleado PK
-        varchar numero_identificacion FK
-        enum tipo_contrato
-        varchar cargo
-        varchar area_trabajo
-        varchar nivel_educativo
-        varchar titulo_profesional
-        varchar especializacion
-        date fecha_ingreso
-        date fecha_retiro
-        decimal salario   "CHECK &gt;=0"
-        enum estado_empleado
-        boolean tiene_licencia_conduccion
-        varchar categoria_licencia
-    }
-    
-    ACUDIENTE {
-        varchar id_acudiente PK
-        varchar numero_identificacion FK
-        enum parentesco
-        boolean es_responsable_principal
-        boolean autorizacion_recoger
-        varchar direccion_trabajo
-        varchar telefono_trabajo
-        varchar horario_disponibilidad
-        varchar nivel_educativo
-        enum situacion_laboral
-    }
-    
-    CONTACTO_EMERGENCIA {
-        varchar id_contacto PK
-        varchar id_beneficiario FK
-        varchar nombre_completo
-        varchar parentesco
-        varchar telefono_principal
-        varchar telefono_alternativo
-        varchar direccion
-        integer prioridad   "CHECK &gt;0"
-    }
-    
-    RELACION_ACUDIENTE {
-        varchar id_relacion_acudiente PK
-        varchar id_beneficiario FK
-        varchar id_acudiente FK
-        date fecha_vinculacion
-        enum tipo_responsabilidad
-        boolean puede_autorizar_salidas
-        boolean puede_recibir_informes
-        boolean activo
-    }
-    
-    LOCALIDAD {
-        varchar codigo_localidad PK
-    }
+<p>```{mermaid erDiagram</p>
+<pre><code>PERSONA {
+    varchar numero_identificacion PK
+    enum tipo_identificacion
+    varchar primer_nombre
+    varchar segundo_nombre
+    varchar primer_apellido
+    varchar segundo_apellido
+    date fecha_nacimiento
+    enum genero
+    varchar direccion_residencia
+    varchar codigo_localidad FK
+    varchar telefono_contacto
+    varchar celular
+    varchar correo_electronico
+    enum estado_civil
+    varchar ocupacion
+}
 
-    %% Superclass-subclass relationships (ISA)
-    %% PERSONA → subclasses: each subclass has a one-to-zero-or-one relationship with PERSONA (Overlapping)
-    PERSONA |o--|| BENEFICIARIO : "es beneficiario (ISA Overlapping)"
-    PERSONA |o--|| PERSONAL : "es empleado (ISA Overlapping)"
-    PERSONA |o--|| ACUDIENTE : "es acudiente (ISA Overlapping)"
-    
-    %% BENEFICIARIO → subclasses: Total, Overlapping
-    BENEFICIARIO |o--|| NINO : "es niño (ISA Total, Overlapping)"
-    BENEFICIARIO |o--|| ADOLESCENTE : "es adolescente (ISA Total, Overlapping)"
-    
-    %% Geographical relationship
-    LOCALIDAD ||--o{ PERSONA : "reside en (1:N)"
-    
-    %% Other relationships with cardinalities
-    BENEFICIARIO ||--o{ CONTACTO_EMERGENCIA : "tiene (1:N)"
-    BENEFICIARIO ||--o{ RELACION_ACUDIENTE : "cuidado por (1:N)"
-    ACUDIENTE ||--o{ RELACION_ACUDIENTE : "cuida a (1:N)"
-    
-    %% Additional relationships (commented as per original text)
-    %% Connects to: Salud , Educación , Familia , Asistencia
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
+BENEFICIARIO {
+    varchar id_beneficiario PK
+    varchar numero_identificacion FK
+    date fecha_ingreso
+    enum estado_beneficiario
+    varchar categoria_poblacional
+    enum nivel_vulnerabilidad
+    decimal sisben_puntaje   "CHECK &gt;=0"
+    varchar sisben_categoria
+    boolean tiene_discapacidad
+    varchar tipo_discapacidad
+    varchar certificado_discapacidad
+    boolean requiere_atencion_especial
+    text observaciones_especiales
+}
+
+NINO {
+    varchar id_nino PK
+    varchar id_beneficiario FK
+    enum etapa
+    decimal peso_kg   "CHECK &gt;0"
+    decimal talla_cm   "CHECK &gt;0"
+    enum esquema_vacunacion
+    varchar carnet_vacunacion
+    varchar EPS
+    varchar grupo_sanguineo
+    enum factor_rh
+    text alergias
+    text condiciones_medicas
+    text medicamentos_regulares
+    enum lateralidad
+}
+
+ADOLESCENTE {
+    varchar id_adolescente PK
+    varchar id_beneficiario FK
+    varchar nivel_escolaridad
+    varchar grado_actual
+    varchar institucion_educativa
+    enum jornada_estudio
+    boolean trabaja
+    varchar tipo_trabajo
+    integer horas_trabajo_semana   "CHECK &gt;=0"
+    boolean tiene_hijos
+    integer num_hijos   "CHECK &gt;=0"
+    text proyecto_vida
+}
+
+PERSONAL {
+    varchar id_empleado PK
+    varchar numero_identificacion FK
+    enum tipo_contrato
+    varchar cargo
+    varchar area_trabajo
+    varchar nivel_educativo
+    varchar titulo_profesional
+    varchar especializacion
+    date fecha_ingreso
+    date fecha_retiro
+    decimal salario   "CHECK &gt;=0"
+    enum estado_empleado
+    boolean tiene_licencia_conduccion
+    varchar categoria_licencia
+}
+
+ACUDIENTE {
+    varchar id_acudiente PK
+    varchar numero_identificacion FK
+    enum parentesco
+    boolean es_responsable_principal
+    boolean autorizacion_recoger
+    varchar direccion_trabajo
+    varchar telefono_trabajo
+    varchar horario_disponibilidad
+    varchar nivel_educativo
+    enum situacion_laboral
+}
+
+CONTACTO_EMERGENCIA {
+    varchar id_contacto PK
+    varchar id_beneficiario FK
+    varchar nombre_completo
+    varchar parentesco
+    varchar telefono_principal
+    varchar telefono_alternativo
+    varchar direccion
+    integer prioridad   "CHECK &gt;0"
+}
+
+RELACION_ACUDIENTE {
+    varchar id_relacion_acudiente PK
+    varchar id_beneficiario FK
+    varchar id_acudiente FK
+    date fecha_vinculacion
+    enum tipo_responsabilidad
+    boolean puede_autorizar_salidas
+    boolean puede_recibir_informes
+    boolean activo
+}
+
+LOCALIDAD {
+    varchar codigo_localidad PK
+}
+
+%% Superclass-subclass relationships (ISA)
+%% PERSONA → subclasses: each subclass has a one-to-zero-or-one relationship with PERSONA (Overlapping)
+PERSONA |o--|| BENEFICIARIO : "es beneficiario (ISA Overlapping)"
+PERSONA |o--|| PERSONAL : "es empleado (ISA Overlapping)"
+PERSONA |o--|| ACUDIENTE : "es acudiente (ISA Overlapping)"
+
+%% BENEFICIARIO → subclasses: Total, Overlapping
+BENEFICIARIO |o--|| NINO : "es niño (ISA Total, Overlapping)"
+BENEFICIARIO |o--|| ADOLESCENTE : "es adolescente (ISA Total, Overlapping)"
+
+%% Geographical relationship
+LOCALIDAD ||--o{ PERSONA : "reside en (1:N)"
+
+%% Other relationships with cardinalities
+BENEFICIARIO ||--o{ CONTACTO_EMERGENCIA : "tiene (1:N)"
+BENEFICIARIO ||--o{ RELACION_ACUDIENTE : "cuidado por (1:N)"
+ACUDIENTE ||--o{ RELACION_ACUDIENTE : "cuida a (1:N)"
+
+%% Additional relationships (commented as per original text)
+%% Connects to: Salud , Educación , Familia , Asistencia</code></pre>
+<p>```</p>
 <p><strong>GESTIÓN DE PERSONAS</strong></p>
 <p><strong>SUPERCLASS: PERSONA</strong> - Overlaping A person CAN be multiple types</p>
 <p><strong>AGE RANGES:</strong> - <strong>NINO</strong>: 0-12 - <strong>ADOLESCENTE</strong>: 13-17</p>
